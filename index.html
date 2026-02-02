@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Virginia 💖</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff9a9e">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:system-ui, -apple-system, BlinkMacSystemFont; }
+body { height:100vh; background:linear-gradient(180deg,#ff9a9e,#fad0c4,#fbc2eb); overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative; }
+.center { text-align:center; color:white; max-width:90%; z-index:5; pointer-events:none; position:relative; top:-10%; }
+.name { font-size:3rem; font-weight:700; letter-spacing:2px; text-shadow:0 0 20px rgba(255,255,255,0.9); }
+.line { margin-top:15px; font-size:1.7rem; opacity:0; line-height:2; transition: opacity 2s ease; }
+.sig { margin-top:28px; font-size:3rem; opacity:0; transition: opacity 2s ease; text-shadow:0 0 20px rgba(255,255,255,0.9); }
+.emoji { position:absolute; font-size:24px; opacity:0.8; pointer-events:none; }
+@keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.08);} 100%{transform:scale(1);} }
+</style>
+</head>
+<body>
+
+<div class="center">
+  <div class="name" id="name">This app is just for you, my love 😘</div>
+
+  <!-- Messages hidden at first -->
+  <div class="line" id="line1">Love isn’t perfect, yet you made it feel effortless 🥰</div>
+  <div class="line" id="line2">Every moment with you has been magic ❤️, a little universe of our own 🦋💘</div>
+  <div class="line" id="line3">In you, I found the love of my life and my closest, truest friend 🥹</div>
+  <div class="line" id="line4">You are my today and all of my tomorrows 😚💞</div>
+  <div class="line" id="line5">Thank you for being who you are. I appreciate you more than words could ever hold fr 🫂❤️</div>
+  <div class="line" id="line6">I will always be here, quietly thinking of you, heart and soul forever 💖</div>
+  <div class="line" id="line7">I have always been proud of you, still am and I forever will be 🫂 Never forget that 😚</div>
+  <div class="line" id="line8">I wish you the best 🥹 My diva 😹😍</div>
+  <div class="line" id="line9">Shine on your way my precious star ✨🌟❤️</div>
+  <div class="line" id="line10">Love you so so much ❤️💞🫂</div>
+
+  <!-- Signature -->
+  <div class="sig" id="sig">~Cal~</div>
+</div>
+
+<script>
+// Tap anywhere to reveal messages + start floating emojis
+let started = false;
+document.body.addEventListener('click', ()=>{
+  if(started) return;
+  started = true;
+  fadeMessages();
+});
+
+// Fade in lines sequentially
+function fadeMessages() {
+  const lines = [
+    document.getElementById("line1"),
+    document.getElementById("line2"),
+    document.getElementById("line3"),
+    document.getElementById("line4"),
+    document.getElementById("line5"),
+    document.getElementById("line6"),
+    document.getElementById("line7"),
+    document.getElementById("line8"),
+    document.getElementById("line9"),
+    document.getElementById("line10"),
+    document.getElementById("sig")
+  ];
+  let delay = 0;
+  lines.forEach((line)=>{
+    setTimeout(()=>{ line.style.opacity=1; }, delay);
+    delay += 2500;
+  });
+  setTimeout(()=>{
+    document.getElementById("sig").style.animation="pulse 1.5s infinite";
+  }, delay);
+}
+
+// Floating emojis
+const floatingEmojis = ["❤️","💖","🥰","💋","😍","❣️","🎊","💘","❤️‍🔥","🌹","🎀"];
+function floatingEmoji(){
+  const e = document.createElement("div"); e.className="emoji";
+  e.textContent = floatingEmojis[Math.floor(Math.random()*floatingEmojis.length)];
+  e.style.left = Math.random()*100+"vw";
+  e.style.top = Math.random()*100+"vh";
+  e.style.fontSize = (18 + Math.random()*20)+"px";
+  const angle = Math.random()*360;
+  const speed = 4 + Math.random()*4;
+  e.style.transition = `transform ${speed}s linear`;
+  document.body.appendChild(e);
+  let x = parseFloat(e.style.left);
+  let y = parseFloat(e.style.top);
+  const move = setInterval(()=>{
+    y -= 1;
+    x += (Math.random()-0.5)*1;
+    e.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg)`;
+    if(y < -50){ clearInterval(move); e.remove(); }
+  }, 20);
+}
+setInterval(floatingEmoji,300);
+
+// Tap pop emoji effect
+document.body.addEventListener('click', (evt)=>{
+  const e = document.createElement("div"); e.className="emoji";
+  const emoji = floatingEmojis[Math.floor(Math.random()*floatingEmojis.length)];
+  e.textContent = emoji;
+  e.style.left = evt.clientX + "px";
+  e.style.top = evt.clientY + "px";
+  e.style.fontSize = (25 + Math.random()*15) + "px";
+  e.style.opacity = 1;
+  e.style.transition = "all 0.8s ease-out";
+  document.body.appendChild(e);
+  setTimeout(()=>{ e.remove(); },800);
+});
+</script>
+
+</body>
+</html>
